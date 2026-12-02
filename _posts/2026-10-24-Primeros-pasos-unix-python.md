@@ -3,7 +3,7 @@
 Vamos a trabajar con un genoma bacteriano real (en FASTA y
 GenBank) y lecturas de secuenciación reales (FASTQ).
 
-Si buscas una lista rápida de comandos sin explicación, revisa la
+Una lista rápida de comandos sin explicación:
 [guía rápida](#-Resumen-de-comandos-útiles-y-algunos-adicionales).
 
 ## Contenido
