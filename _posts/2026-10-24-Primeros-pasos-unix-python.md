@@ -33,6 +33,22 @@ Si buscan una lista rápida de comandos sin explicación, revisen la
 **Necesitamos:** una terminal de Linux o macOS con `curl`, `gzip`, `awk` y `sed`
 (vienen instalados), y Python 3 con Biopython para la Parte C:
 
+Vamos a conectarnos al HPC abriendo la terminal y usando el siguiente comando:
+```bash
+srun -n1 --pty /bin/bash -l
+```
+
+Luego vamos a instalar miniforge que nos permite instalar conda-mamba y sus paquetes
+
+```bash
+wget -O Miniforge3.sh "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
+bash Miniforge3.sh -b -p $HOME/bin/conda
+source "${HOME}/bin/conda/etc/profile.d/conda.sh"
+mamba shell init # si da error pruebe con conda en lugar de mamba
+source ~/.bashrc
+mamba activate
+```
+
 ```bash
 conda create -n biopython -c conda-forge biopython -y
 conda activate biopython
