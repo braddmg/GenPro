@@ -127,7 +127,7 @@ ls -lh data/
 
 ---
 
-## Parte A: Manipulación de archivos fasta
+## Parte A: Fasta con Unix
 
 Un archivo FASTA tiene un **header** que empieza con `>`, seguida
 de una o varias líneas de secuencia:
