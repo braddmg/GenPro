@@ -121,7 +121,11 @@ Escribimos la lista de genomas en un archivo con tres columnas: la accesión del
 ```bash
 mkdir -p ~/pangenomica
 cd ~/pangenomica
-cat > genomas.txt << EOF
+nano genomas.txt
+```
+Se abre el editor `nano`. Copien y peguen estas líneas (con clic derecho en la terminal):
+
+```text
 GCF_052076115.1 Vh_DSM19623 harveyi
 GCF_000770115.1 Vh_ATCC33843 harveyi
 GCF_001558435.2 Vh_FDAARGOS107 harveyi
@@ -132,7 +136,10 @@ GCF_045004315.1 Vc_LB135 campbellii
 GCF_002906475.1 Vc_BoB53 campbellii
 GCF_045004285.1 Vc_LB198 campbellii
 GCF_045004295.1 Vc_LB3 campbellii
-EOF
+```
+Para guardar presionen `Ctrl + O` y luego `Enter`; para salir de nano presionen `Ctrl + X`. Revisen que el archivo quedó bien:
+
+```bash
 cat genomas.txt
 ```
 Los nombres en anvi'o solo pueden tener letras, números y guiones bajos (`_`), por eso usamos `Vh_` para *V. harveyi* y `Vc_` para *V. campbellii*. `Vh_DSM19623` es la cepa tipo de *V. harveyi*.
@@ -144,7 +151,8 @@ Descargamos los genomas. Esta vez no le pedimos un género, sino las accesiones 
 
 ```bash
 conda activate biopython
-awk '{print $1}' genomas.txt > accesiones.txt
+# cut -d ' ' -f 1 se queda con la primera columna, usando el espacio como separador
+cut -d ' ' -f 1 genomas.txt > accesiones.txt
 ncbi-genome-download bacteria \
   --assembly-accessions accesiones.txt \
   --formats fasta \
