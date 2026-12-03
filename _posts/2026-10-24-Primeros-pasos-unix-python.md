@@ -202,31 +202,7 @@ grep -v "^>" data/smeliloti.fasta | tr -d '\n' | wc -c
 6691694
 ```
 
-### A4. Contenido de GC de cada secuencia
-
-```bash
-awk -v OFS='\t' '/^>/ {id = substr($1, 2); next}
-                 {total = length($0); gc = gsub(/[GC]/, ""); print id, 100 * gc / total}' \
-    results/smeliloti.linear.fasta > results/gc.tsv
-
-cat results/gc.tsv
-```
-
-- `total` guarda la longitud de la secuencia.
-- `gsub(/[GC]/, "")` borra todas las G y C, y **devuelve cuántas borró**. Ese
-  número es la cantidad de GC.
-- `100 * gc / total` es el porcentaje.
-
-**Resultado:**
-```text
-NC_003047.1	62.7289
-NC_003037.1	60.3687
-NC_003078.1	62.4219
-```
-
-pSymA tiene un GC claramente menor que el cromosoma.
-
-### A5. Simplificar los encabezados
+### A4. Simplificar los encabezados
 
 Muchos programas fallan con encabezados largos que tienen espacios. Para dejar
 solo la primera palabra:
