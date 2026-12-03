@@ -184,32 +184,7 @@ NC_003037.1
 NC_003078.1
 ```
 
-### A3. ¿Qué tan larga es cada secuencia?
-
-```bash
-awk -v OFS='\t' '/^>/ {id = substr($1, 2); next}
-                 {print id, length($0)}' results/smeliloti.linear.fasta > results/lengths.tsv
-
-cat results/lengths.tsv
-```
-
-`awk` lee el archivo línea por línea:
-- Si la línea es un encabezado (`/^>/`), guarda el ID en `id`.
-  `substr($1, 2)` toma la primera palabra desde la letra 2, o sea, sin el `>`.
-  `next` pasa a la siguiente línea.
-- Si es una secuencia, imprime el ID y la longitud de la línea (`length($0)`).
-- `-v OFS='\t'` hace que las columnas de salida se separen con tabulador.
-
-**Resultado:**
-```text
-NC_003047.1	3654135
-NC_003037.1	1354226
-NC_003078.1	1683333
-```
-
-El cromosoma mide unas 3.65 Mb, pSymA 1.35 Mb y pSymB 1.68 Mb.
-
-### A4. Tamaño total del genoma
+### A3. Tamaño total del genoma
 
 Quiten los encabezados y los saltos de línea, y cuenten los caracteres.
 
@@ -227,7 +202,7 @@ grep -v "^>" data/smeliloti.fasta | tr -d '\n' | wc -c
 6691694
 ```
 
-### A5. Contenido de GC de cada secuencia
+### A4. Contenido de GC de cada secuencia
 
 ```bash
 awk -v OFS='\t' '/^>/ {id = substr($1, 2); next}
@@ -251,7 +226,7 @@ NC_003078.1	62.4219
 
 pSymA tiene un GC claramente menor que el cromosoma.
 
-### A6. Simplificar los encabezados
+### A5. Simplificar los encabezados
 
 Muchos programas fallan con encabezados largos que tienen espacios. Para dejar
 solo la primera palabra:
