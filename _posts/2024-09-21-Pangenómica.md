@@ -24,35 +24,11 @@ pangenomica/
 ```
 
 # 1. Instalación de anvi'o v9
-Usaremos WSL nuevamente. Revisen que están en Linux: el comando `uname` debe responder `Linux`.
-
-## Si usan MAC, lean esto antes de empezar
-Instalen o actualicen las *Xcode Command Line Tools*. Luego revisen su procesador:
-
-```bash
-sysctl -n machdep.cpu.brand_string
-uname -m
-```
-- **Procesador Intel**: usen los comandos de abajo sin cambios.
-- **Procesador Apple (M1/M2/M3…)**: si `uname -m` responde `arm64`, abran la información de su aplicación Terminal (*Get Info*), marquen **Open using Rosetta** y reinicien la Terminal. Ahora `uname -m` debe responder `x86_64`. Cuando lleguen al comando `conda create`, usen este en su lugar:
-
-```bash
-CONDA_SUBDIR=osx-64 conda create -y --name anvio-9 python=3.10
-```
-Además, antes de `pip install anvio-9.tar.gz`, ejecuten:
-
-```bash
-export CC=/usr/bin/clang
-export CXX=/usr/bin/clang++
-```
-Si aparece un `ClobberError` con `libgfortran`, borren el ambiente, vuelvan a crearlo y, **antes** de instalar las dependencias, ejecuten `conda config --env --set path_conflict warn`.
 
 ## Crear el ambiente
 
 ```bash
 conda deactivate
-# Si ya tenían un ambiente anvio-9 que no funcionó, este comando lo borra (si no existe, ignoren el mensaje)
-conda remove -n anvio-9 --all -y
 conda create -y --name anvio-9 python=3.10
 conda activate anvio-9
 ```
@@ -68,11 +44,10 @@ conda install -y -c conda-forge -c bioconda python=3.10 \
         r-optparse r-stringi r-magrittr bioconductor-qvalue meme ghostscript \
         nodejs=20.12.2 llvmlite numba
 # Programas opcionales: si alguno no se instala, ¡tranquilos!
-conda install -y -c bioconda fastani
-conda install -y -c conda-forge -c bioconda spades
-conda install -y -c conda-forge -c bioconda vmatch
+mamba install -y -c bioconda -c conda-forge fastani vmatch
+
 ```
-Si conda dice que hay conflictos entre canales (por ejemplo, porque en la práctica de árboles usamos `channel_priority strict`), ejecuten `conda config --set channel_priority flexible` y repitan el comando.
+Si conda dice que hay conflictos entre canales (`channel_priority strict`), ejecuten `conda config --set channel_priority flexible` y repitan el comando.
 
 ## Descargar e instalar anvi'o
 
@@ -81,7 +56,7 @@ curl -L https://github.com/merenlab/anvio/releases/download/v9/anvio-9.tar.gz \
         --output anvio-9.tar.gz
 pip install anvio-9.tar.gz
 ```
-Si en WSL aparece el error `error: command 'gcc' failed: No such file or directory`, instalen gcc y vuelvan a intentarlo:
+Si aparece el error `error: command 'gcc' failed: No such file or directory`, instalen gcc y vuelvan a intentarlo:
 
 ```bash
 sudo apt update
@@ -97,8 +72,10 @@ anvi-self-test --suite mini --no-interactive
 ```
 Si termina sin errores, ¡anvi'o está listo!
 
-# 2. Bases de datos para anotar los genes
-Vamos a anotar los genes con COGs (NCBI) y con KOfams (KEGG). Estas descargas solo se hacen una vez, pero **KEGG pesa varios GB y tarda bastante: háganlo antes de la clase**.
+# 2. Bases de datos para anotar los genes (no lo deben correr para la clase)
+Vamos a anotar los genes con COGs (NCBI) y con KOfams (KEGG). Estas descargas solo se hacen una vez, pero **KEGG pesa varios GB y tarda bastante**
+Lo que vamos a hacer es que van a usar los datos que ya descargue antes. 
+
 
 ```bash
 conda activate anvio-9
@@ -119,8 +96,10 @@ conda deactivate
 Escribimos la lista de genomas en un archivo con tres columnas: la accesión del NCBI, el nombre corto que usaremos y la especie. Los 10 genomas están completos y tienen exactamente dos cromosomas, sin plásmidos.
 
 ```bash
-mkdir -p ~/pangenomica
-cd ~/pangenomica
+conda install -c conda-forge nano
+cd tutorial
+mkdir pangenomica
+cd pangenomica
 nano genomas.txt
 ```
 Se abre el editor `nano`. Copien y peguen estas líneas (con clic derecho en la terminal):
@@ -197,11 +176,11 @@ conda activate anvio-9
 mkdir -p CONTIGS-DBs
 for i in $(ls GENOMAS | sed 's/.fa//'); do
   anvi-script-reformat-fasta GENOMAS/${i}.fa --simplify-names --prefix ${i} --overwrite-input
-  anvi-gen-contigs-database -f GENOMAS/${i}.fa -o CONTIGS-DBs/${i}.db -n ${i} -T 6
-  anvi-run-hmms -c CONTIGS-DBs/${i}.db -T 6
-  anvi-run-ncbi-cogs -c CONTIGS-DBs/${i}.db -T 6
-  anvi-run-kegg-kofams -c CONTIGS-DBs/${i}.db -T 6
-  anvi-scan-trnas -c CONTIGS-DBs/${i}.db -T 6
+  anvi-gen-contigs-database -f GENOMAS/${i}.fa -o CONTIGS-DBs/${i}.db -n ${i} -T 4
+  anvi-run-hmms -c CONTIGS-DBs/${i}.db -T 4 
+  anvi-run-ncbi-cogs -c CONTIGS-DBs/${i}.db -T 4 --cog-data-dir /home/public/public_data/Anvio/COG20/
+  anvi-run-kegg-kofams -c CONTIGS-DBs/${i}.db -T 4 --kegg-data-dir /home/bradd.mendoza/databases/KEGG
+  anvi-scan-trnas -c CONTIGS-DBs/${i}.db -T 4
 done
 ```
 
