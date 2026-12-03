@@ -169,16 +169,15 @@ Para cada genoma vamos a:
 4. Anotar las funciones con COGs (`anvi-run-ncbi-cogs`) y con KOfams de KEGG (`anvi-run-kegg-kofams`).
 5. Buscar los ARN de transferencia (`anvi-scan-trnas`).
 
-Este es el paso más largo de la práctica. Ajusten `-T 6` al número de hilos de su computadora (revísenlos con `nproc`).
-
+Este es el paso más largo de la práctica. Debemos enviar un slurm para esto!
 ```bash
 conda activate anvio-9
 mkdir -p CONTIGS-DBs
 for i in $(ls GENOMAS | sed 's/.fa//'); do
   anvi-script-reformat-fasta GENOMAS/${i}.fa --simplify-names --prefix ${i} --overwrite-input
-  anvi-gen-contigs-database -f GENOMAS/${i}.fa -o CONTIGS-DBs/${i}.db -n ${i} -T 4
+  anvi-gen-contigs-database -f GENOMAS/${i}.fa -o CONTIGS-DBs/${i}.db -n ${i} -T 4 
   anvi-run-hmms -c CONTIGS-DBs/${i}.db -T 4 
-  anvi-run-ncbi-cogs -c CONTIGS-DBs/${i}.db -T 4 --cog-data-dir /home/public/public_data/Anvio/COG20/
+  anvi-run-ncbi-cogs -c CONTIGS-DBs/${i}.db -T 4 --cog-data-dir /home/bradd.mendoza/databases/COG
   anvi-run-kegg-kofams -c CONTIGS-DBs/${i}.db -T 4 --kegg-data-dir /home/bradd.mendoza/databases/KEGG
   anvi-scan-trnas -c CONTIGS-DBs/${i}.db -T 4
 done
