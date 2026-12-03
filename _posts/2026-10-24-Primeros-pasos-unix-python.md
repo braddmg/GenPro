@@ -3,7 +3,7 @@
 Vamos a trabajar con un genoma bacteriano real (en FASTA y
 GenBank) y lecturas de secuenciación reales (FASTQ).
 
-Una lista rápida de comandos sin explicación:
+Si buscan una lista rápida de comandos sin explicación, revisen la
 [guía rápida](#-Resumen-de-comandos-útiles-y-algunos-adicionales).
 
 ## Contenido
@@ -14,6 +14,7 @@ Una lista rápida de comandos sin explicación:
 - [Parte B: Biopython](#parte-c-biopython)
 - [Descargar genomas de NCBI](#descargar-genomas)
 - [Resumen de comandos](#resumen-de-comandos)
+- [Ejercicio extra: descargar las lecturas de un genoma](#ejercicio-extra-descargar-las-lecturas-de-un-genoma)
 
 ### Los datos
 
@@ -32,24 +33,6 @@ Una lista rápida de comandos sin explicación:
 **Necesitamos:** una terminal de Linux o macOS con `curl`, `gzip`, `awk` y `sed`
 (vienen instalados), y Python 3 con Biopython para la Parte C:
 
-Vamos a conectarnos al HPC abriendo la terminal y usando el siguiente comando:
-```bash
-srun -n1 --pty /bin/bash -l
-```
-
-Luego vamos a instalar miniforge que nos permite instalar conda-mamba y sus paquetes
-
-```bash
-wget -O Miniforge3.sh "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
-bash Miniforge3.sh -b -p $HOME/bin/conda
-source "${HOME}/bin/conda/etc/profile.d/conda.sh"
-mamba shell init # si da error pruebe con conda en lugar de mamba
-source ~/.bashrc
-mamba activate
-```
-
-Ahora sí, crearemos el ambiente para trabajar con biopython
-
 ```bash
 conda create -n biopython -c conda-forge biopython -y
 conda activate biopython
@@ -57,15 +40,15 @@ pip install ncbi-genome-download # extra para parte final
 
 ```
 
-Crea una carpeta de trabajo con tres subcarpetas:
+Creen una carpeta de trabajo con tres subcarpetas:
 
 ```bash
 mkdir -p tutorial/{data,results,scripts} # al usar {} podemos crear múltiples carpetas
 cd tutorial
 ```
 
-- `data/` guarda los archivos descargados. No los modifiques nunca.
-- `results/` guarda todo lo que vas a generar.
+- `data/` guarda los archivos descargados. No los modifiquen nunca.
+- `results/` guarda todo lo que van a generar.
 - `scripts/` guarda los scripts de Python.
 
 Todos los comandos se corren desde dentro de la carpeta `tutorial/`.
@@ -76,7 +59,7 @@ Todos los comandos se corren desde dentro de la carpeta `tutorial/`.
 
 ### 1.1 Genoma en FASTA y GenBank
 
-Con `curl` puedes descargar registros directamente de NCBI.
+Con `curl` pueden descargar registros directamente de NCBI.
 
 ```bash
 curl -s -o data/smeliloti.fasta \
@@ -142,7 +125,7 @@ ACTTGCCGCTTCCTAATCTAAAAATAAAACTGAATTTATAAGGTTTCTATTTCTTAGAGT
 
 ### A1. ¿Cuántas secuencias hay?
 
-Cuenta las líneas que empiezan con `>`.
+Cuenten las líneas que empiezan con `>`.
 
 ```bash
 grep -c "^>" data/smeliloti.fasta
@@ -169,7 +152,7 @@ grep "^>" data/smeliloti.fasta
 >NC_003078.1 Sinorhizobium meliloti 1021 plasmid pSymB, complete sequence
 ```
 
-Para quedarte solo con los IDs (la primera palabra, sin `>`):
+Para quedarse solo con los IDs (la primera palabra, sin `>`):
 
 ```bash
 grep "^>" data/smeliloti.fasta | cut -d' ' -f1 | tr -d '>'
@@ -212,7 +195,7 @@ El cromosoma mide unas 3.65 Mb, pSymA 1.35 Mb y pSymB 1.68 Mb.
 
 ### A4. Tamaño total del genoma
 
-Quita los encabezados y los saltos de línea, y cuenta los caracteres.
+Quiten los encabezados y los saltos de línea, y cuenten los caracteres.
 
 ```bash
 grep -v "^>" data/smeliloti.fasta | tr -d '\n' | wc -c
@@ -277,7 +260,7 @@ grep "^>" results/smeliloti.short.fasta
 
 ## Parte B: Biopython
 
-Guarda cada script en la carpeta `scripts/` y córrelo desde la carpeta
+Guarden cada script en la carpeta `scripts/` y córranlo desde la carpeta
 `tutorial/`:
 
 ```bash
@@ -426,7 +409,7 @@ Esto descarga los genomas en la carpeta `tistrella_genomes/` y guarda una tabla
 TSV con los metadatos de cada ensamblado (accesión, nombre del organismo,
 nivel de ensamblado, fecha de envío, etc.).
 
-Antes de descargar, puedes revisar qué se va a bajar con `--dry-run`:
+Antes de descargar, pueden revisar qué se va a bajar con `--dry-run`:
 
 ```bash
 ncbi-genome-download bacteria \
@@ -447,7 +430,7 @@ GCA_041468085.1	Tistrella mobilis	L14
 GCA_039631025.1	Tistrella arctica	BH-R2-4
 ```
 
-Si solo quieres los ensamblados completos (cromosoma cerrado), añade
+Si solo quieren los ensamblados completos (cromosoma cerrado), añadan
 `--assembly-levels complete` — en este caso serían 18 genomas.
 
 ### Descargar genomas de una sola especie
@@ -509,3 +492,108 @@ find tistrella_genomes/ -name "*.gz" | xargs -P 4 gunzip
 | Guardar secuencias en Python | `SeqIO.write(lista, archivo, "fasta")` |
 | Features de un GenBank | `for feature in record.features:` |
 | Calidades de un FASTQ | `record.letter_annotations["phred_quality"]` |
+
+---
+
+## Ejercicio extra: descargar las lecturas de un genoma
+
+Muchos genomas del NCBI tienen asociadas las lecturas crudas con las que se
+ensamblaron (en el SRA). Así podemos, por ejemplo, volver a ensamblar un
+genoma o revisar la calidad de su secuenciación. Vamos a descargar las
+lecturas de la cepa **S35m** de *S. meliloti* (`GCF_015689095.1`), que está
+entre los genomas completos que descargamos en la sección anterior.
+
+El camino es: **genoma → BioSample → corridas (runs) → archivos FASTQ**.
+
+### 1. Buscar el BioSample del genoma
+
+Cada genoma está ligado a un *BioSample*: la muestra biológica de la que
+salió. Lo encontramos en la tabla de metadatos que guardó
+`ncbi-genome-download`. Primero veamos qué número tiene cada columna:
+
+```bash
+head -1 smeliloti_metadata.tsv | tr '\t' '\n' | cat -n | head
+```
+
+- `tr '\t' '\n'` cambia cada tabulador por un salto de línea, así cada nombre de columna queda en su propia línea.
+- `cat -n` numera las líneas.
+
+La columna 3 es `biosample`. Buscamos la fila de nuestro genoma y nos quedamos
+con esa columna:
+
+```bash
+grep "GCF_015689095.1" smeliloti_metadata.tsv | cut -f 3
+```
+
+**Resultado:**
+```text
+SAMN16812329
+```
+
+### 2. Ver qué corridas tiene ese BioSample
+
+El ENA (la copia europea del SRA) tiene una API que, a partir de un BioSample,
+nos devuelve una tabla con todas sus corridas y los enlaces a los FASTQ:
+
+```bash
+curl -s "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SAMN16812329&result=read_run&fields=run_accession,instrument_platform,library_layout,read_count,fastq_ftp&format=tsv" > S35m_runs.tsv
+cut -f 1-4 S35m_runs.tsv
+```
+
+- `accession=` es el BioSample.
+- `result=read_run` pide las corridas de secuenciación.
+- `fields=` son las columnas que queremos.
+
+**Resultado:**
+```text
+run_accession	instrument_platform	library_layout	read_count
+SRR13084429	ILLUMINA	PAIRED	371608
+SRR13084428	OXFORD_NANOPORE	SINGLE	1237579
+```
+
+Este genoma se secuenció con dos tecnologías: Illumina (lecturas cortas y
+pareadas) y Oxford Nanopore (lecturas largas). Combinar ambas se llama
+**ensamblaje híbrido** y es una forma común de obtener genomas completos.
+
+### 3. Descargar las lecturas de Illumina
+
+La columna 5 (`fastq_ftp`) tiene los enlaces. En las lecturas pareadas vienen
+los dos archivos (`_1` y `_2`) separados por `;`:
+
+```bash
+grep "ILLUMINA" S35m_runs.tsv | cut -f 5 | tr ';' '\n' > S35m_urls.txt
+cat S35m_urls.txt
+```
+
+Ahora descargamos cada enlace con un loop. Los enlaces no traen el `https://`
+del inicio, así que se lo agregamos:
+
+```bash
+mkdir -p S35m_reads
+for url in $(cat S35m_urls.txt); do
+  curl -L -o S35m_reads/$(basename ${url}) "https://${url}"
+done
+ls -lh S35m_reads/
+```
+
+- `basename` se queda solo con el nombre del archivo (por ejemplo `SRR13084429_1.fastq.gz`).
+- Son unos 165 MB en total, así que puede tardar unos minutos.
+
+Revisemos que cada archivo tenga el número de lecturas que dice la tabla
+(371,608):
+
+```bash
+for f in S35m_reads/*.fastq.gz; do
+  echo "${f}: $(( $(zcat ${f} | wc -l) / 4 )) lecturas"
+done
+```
+
+### Retos
+
+1. Descarguen también las lecturas de Nanopore de esta cepa. ¿Cuánto pesan?
+   (Pista: cambien `ILLUMINA` por `OXFORD_NANOPORE` y revisen antes el tamaño con
+   el campo `fastq_bytes`.)
+2. Hagan lo mismo con la cepa USDA1157 (`GCF_002197025.1`). ¿Con qué
+   tecnologías se secuenció?
+3. Con estas lecturas de Illumina pueden repetir la práctica de
+   [control de calidad y ensamblaje]({% post_url 2024-08-21-Control-de-calidad-y-ensamblaje %}).
