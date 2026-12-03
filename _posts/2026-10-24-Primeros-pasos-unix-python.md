@@ -11,7 +11,7 @@ Si buscan una lista rápida de comandos sin explicación, revisen la
 - [0. Preparación](#0-preparación)
 - [1. Descargar los datos](#1-descargar-los-datos)
 - [Parte A: FASTA con Unix](#parte-a-fasta-con-unix)
-- [Parte B: Biopython](#parte-c-biopython)
+- [Parte B: Biopython](#parte-b-biopython)
 - [Descargar genomas de NCBI](#descargar-genomas)
 - [Resumen de comandos](#resumen-de-comandos)
 - [Ejercicio extra: descargar las lecturas de un genoma](#ejercicio-extra-descargar-las-lecturas-de-un-genoma)
@@ -231,12 +231,12 @@ Guarden cada script en la carpeta `scripts/` y córranlo desde la carpeta
 `tutorial/`:
 
 ```bash
-python3 scripts/c1_resumen_fasta.py
+python3 scripts/resumen_fasta.py
 ```
 
-### C1. Leer un FASTA: ID, longitud y GC
+### B1. Leer un FASTA: ID, longitud y GC
 
-`scripts/c1_resumen_fasta.py`
+`scripts/resumen_fasta.py`
 ```python
 from Bio import SeqIO
 from Bio.SeqUtils import gc_fraction
@@ -262,11 +262,11 @@ NC_003078.1 1683333 62.42
 
 Deberían ser los mismos valores que obtuvimos con Unix.
 
-### C2. Filtrar secuencias y guardarlas en un FASTA nuevo
+### B2. Filtrar secuencias y guardarlas en un FASTA nuevo
 
 Guardar solo los plásmidos.
 
-`scripts/c2_filtrar_plasmidos.py`
+`scripts/filtrar_plasmidos.py`
 ```python
 from Bio import SeqIO
 
@@ -289,9 +289,9 @@ print("Secuencias guardadas:", len(plasmidos))
 Secuencias guardadas: 2
 ```
 
-### C3. Operaciones con una secuencia
+### B3. Operaciones con una secuencia
 
-`scripts/c3_operaciones_seq.py`
+`scripts/operaciones_seq.py`
 ```python
 from Bio.Seq import Seq
 
@@ -318,12 +318,12 @@ Proteína:              MKRISTTITTTITITTGNGAG*
 Proteína (hasta stop): MKRISTTITTTITITTGNGAG
 ```
 
-### C4. Leer un GenBank: contar genes
+### B4. Leer un GenBank: contar genes
 
 Un archivo GenBank tiene la secuencia y además las **features**: los genes,
 CDS, rRNA, tRNA, etc. que están anotados.
 
-`scripts/c4_contar_genes.py`
+`scripts/contar_genes.py`
 ```python
 from Bio import SeqIO
 
