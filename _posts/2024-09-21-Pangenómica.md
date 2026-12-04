@@ -225,17 +225,14 @@ anvi-import-misc-data especies.txt \
 # 6. Visualización del pangenoma
 
 ```bash
-anvi-display-pan -g Vibrio-GENOMES.db \
-                 -p PAN/Vibrio-PAN.db \
-                 -I localhost
+anvi-display-pan -g Vibrio-GENOMES.db -p PAN/Vibrio-PAN.db -I 0.0.0.0 -P 8080
 ```
-En WSL **siempre** hay que agregar `-I localhost` a los comandos que abren la interfaz. Luego vayan a su navegador de confianza y abran la dirección http://localhost:8080. Para cerrar la interfaz, vuelvan a la terminal y presionen `Ctrl + C`.
+Luego vayan a su navegador de confianza y abran la dirección http://172.16.24.2:8080. Para cerrar la interfaz, vuelvan a la terminal y presionen `Ctrl + C`.
 
 En la interfaz:
 1. Ubiquen el *core* (los grupos de genes presentes en los 10 genomas) y los grupos de genes que solo aparecen en una de las dos especies.
 2. En la pestaña **Search**, busquen los grupos de genes que aparecen en los 10 genomas, agréguenlos a un bin y llámenlo `Core`.
-3. Hagan lo mismo con los grupos de genes exclusivos de cada especie (bins `Solo_harveyi` y `Solo_campbellii`).
-4. Vayan a la pestaña **Bins** y guarden la colección con el nombre `default`.
+3. Vayan a la pestaña **Bins** y guarden la colección con el nombre `default`.
 
 # 7. Similitud entre genomas (ANI)
 Calculamos el ANI entre todos los pares de genomas y lo guardamos dentro del pangenoma para verlo en la interfaz.
@@ -288,11 +285,11 @@ anvi'o usa las anotaciones de KOfam para calcular qué tan completo está cada *
 mkdir -p METABOLISMO
 # Tabla larga: cada módulo en cada genoma
 anvi-estimate-metabolism -e external-genomes.txt \
-                         -O METABOLISMO/vibrio
+                         -O METABOLISMO/vibrio --kegg-data-dir /home/bradd.mendoza/databases/KEGG/
 # Matrices de completitud: filas = módulos, columnas = genomas
 anvi-estimate-metabolism -e external-genomes.txt \
                          -O METABOLISMO/vibrio \
-                         --matrix-format
+                         --matrix-format --kegg-data-dir /home/bradd.mendoza/databases/KEGG/
 ls METABOLISMO
 ```
 Pueden abrir las matrices en Excel o en R para comparar los 10 genomas.
@@ -305,12 +302,12 @@ echo -e "sample\tgroup" > grupos.txt
 awk '{print $2"\t"$3}' genomas.txt >> grupos.txt
 anvi-compute-metabolic-enrichment -M METABOLISMO/vibrio_modules.txt \
                                   -G grupos.txt \
-                                  -o METABOLISMO/modulos-enriquecidos.txt
+                                  -o METABOLISMO/modulos-enriquecidos.txt 
 head METABOLISMO/modulos-enriquecidos.txt
 ```
 ¿Hay vías completas en una especie e incompletas en la otra?
 
-# 11. Resumen y árbol del core
+# 11. Resumen 
 Estos comandos usan la colección `default` que guardaron en la interfaz (paso 6).
 
 ```bash
@@ -321,17 +318,3 @@ anvi-summarize -p PAN/Vibrio-PAN.db \
                -o PAN-SUMMARY
 ```
 Abran el archivo `PAN-SUMMARY/index.html` en su navegador. En WSL lo encuentran en el explorador de Windows en una ruta como `\\wsl.localhost\Ubuntu\home\SU_USUARIO\pangenomica\PAN-SUMMARY\`. La tabla más útil es `PAN-SUMMARY/Vibrio_gene_clusters_summary.txt.gz`.
-
-Por último, sacamos los genes del *core* que tienen **una sola copia** en cada genoma, los concatenamos y hacemos un árbol filogenómico:
-
-```bash
-anvi-get-sequences-for-gene-clusters -p PAN/Vibrio-PAN.db \
-                                     -g Vibrio-GENOMES.db \
-                                     --min-num-genomes-gene-cluster-occurs 10 \
-                                     --max-num-genes-from-each-genome 1 \
-                                     --concatenate-gene-clusters \
-                                     -o core.fa
-anvi-gen-phylogenomic-tree -f core.fa \
-                           -o arbol-core.nwk
-```
-Visualicen `arbol-core.nwk` en [iTOL](https://itol.embl.de). ¿Se separan las dos especies?
