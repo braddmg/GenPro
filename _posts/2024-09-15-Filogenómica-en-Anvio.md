@@ -3,7 +3,7 @@ title: "Filogenómica"
 layout: page
 ---
 
-En esta práctica vamos a construir un **árbol filogenómico** con los mismos 10 genomas de *Vibrio* de la práctica de pangenómica (5 de *V. harveyi* y 5 de *V. campbellii*), y le vamos a agregar el ANI como un **heatmap** en iTOL.
+En esta práctica vamos a construir un **árbol filogenómico** con los mismos 10 genomas de *Vibrio* de la práctica de [pangenómica](https://braddmg.github.io/GenPro/Pangenómica/) (5 de *V. harveyi* y 5 de *V. campbellii*), y le vamos a agregar el ANI como un **heatmap** en iTOL.
 
 
 > **Antes de empezar:** esta práctica usa lo que hicimos en la práctica de [pangenómica]({% post_url 2024-09-21-Pangenómica %}): el ambiente `anvio-9`, la carpeta `~/pangenomica` con los genomas en `CONTIGS-DBs/` y el archivo `external-genomes.txt`.
