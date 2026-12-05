@@ -190,3 +190,31 @@ Af_ES114 #999999 grupo_externo
 3. Arrastren el archivo `itol_ani.txt` sobre el árbol: aparecerá el heatmap de ANI al lado de los nombres.
 4. En el panel de control, activen los valores de *bootstrap* para ver el soporte de cada rama.
 
+# 7. Árbol del genoma core
+Ahora hacemos un árbol con los genes del *core* que guardaron en la interfaz de anvi'o: el bin `Core_all` de la colección `default`.
+
+- `-C default -b Core_all`: usa solo los grupos de genes que están en ese bin.
+- `--max-num-genes-from-each-genome 1`: de esos grupos, se queda solo con los de una copia por genoma (genes de copia única). Así cada genoma aporta un solo gen por grupo.
+- `--concatenate-gene-clusters`: alinea cada grupo de genes y luego los pega uno detrás del otro en una sola secuencia por genoma.
+
+```bash
+cd ~/pangenomica
+conda activate anvio-9
+anvi-get-sequences-for-gene-clusters -p PAN/Vibrio-PAN.db \
+                                     -g Vibrio-GENOMES.db \
+                                     -C default \
+                                     -bcore_all \
+                                     --max-num-genes-from-each-genome 1 \
+                                     --concatenate-gene-clusters \
+                                     -o core_all.fa
+```
+Al final, anvi'o les dice cuántos grupos de genes quedaron en el archivo. Como la salida ya está alineada, no hace falta usar MAFFT.
+
+Igual que con los genes de copia única, limpiamos el alineamiento con trimAl y hacemos el árbol con IQ-TREE:
+
+```bash
+trimal -in core_all.fa -out core_all.trim.fa -gt 0.5
+iqtree3 -s core_all.trim.fa -m MFP -B 1000 -T AUTO --prefix arbol_core_all
+```
+
+El árbol queda en `arbol_core_all.treefile`.
