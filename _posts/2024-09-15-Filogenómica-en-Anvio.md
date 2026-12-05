@@ -51,7 +51,7 @@ cat external-genomes-filo.txt
 ```
 `echo -e` permite escribir un tabulador con `\t`, y `>>` agrega la línea al final del archivo sin borrar lo que ya tenía.
 
-# 2. Taxonomía de cada genoma
+# 2. Taxonomía de cada genoma (OPCIONAL)
 anvi'o puede asignar una taxonomía a cada genoma a partir de sus genes ribosomales, usando la base de datos [GTDB](https://gtdb.ecogenomic.org/). Primero descargamos la base de datos (solo se hace una vez):
 
 ```bash
