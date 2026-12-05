@@ -3,7 +3,7 @@ title: "Filogenómica y árbol del gen nodC en un HPC"
 layout: page
 ---
 
-En esta práctica vamos a trabajar en un **HPC** (un clúster de computadoras) con 10 genomas de rizobios y bacterias relacionadas. Vamos a:
+En esta práctica vamos a trabajar con 10 genomas de rizobios y bacterias relacionadas. Vamos a:
 1. Descargar los genomas del NCBI.
 2. Construir las bases de datos de anvi'o y un pangenoma.
 3. Buscar el gen ***nodC*** en cada genoma y hacer un árbol solo con ese gen.
