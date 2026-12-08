@@ -22,6 +22,32 @@ clase/
 └── 09.amrfinder   # genes de resistencia
 ```
 
+# 0. Acceder al cluster
+Accedan con sus credenciales 
+Si no les sale (base) en el nombre prueben ejecutando el siguiente comando:
+
+```bash
+source ~/bin/conda/etc/profile.d/conda.sh
+conda activate
+```
+Sino, hagan lo siguiente 
+
+```bash
+conda init bash
+```
+
+Después salgan y vuelvan a loguear.
+Luego intente correr 
+
+```bash
+conda activate
+```
+Luego ejecuten el siguiente comando
+
+```bash
+run -n1 -c5 -p shared --account=c6temp02 --reservation=c6temp02 --qos=sm --time=10:00:00 --pty /bin/bash -l
+```
+
 # 1. Crear los ambientes
 Creamos un ambiente de conda por programa. Esto solo se hace una vez.
 
@@ -46,7 +72,7 @@ CONDA_SUBDIR=osx-64 conda create -n fastqc -c conda-forge -c bioconda fastqc mul
 
 Si su MAC tiene procesador Intel, usen los mismos comandos de arriba sin cambios.
 
-# 2. Descargar las bases de datos
+# 2. Descargar las bases de datos (NO LO CORRAN)
 Esto puede tardar un rato. Todas quedarán en la carpeta `~/databases`.
 
 ```bash
@@ -100,27 +126,19 @@ SRR30782611
 SRR30782616
 ```
 
-Luego le pedimos a un loop `for` que repita un comando con cada nombre:
-```bash
-for i in $(ls 01.Data | grep "_1.fastq.gz" | sed 's/_1.fastq.gz//'); do
-  echo "Estoy trabajando con la muestra ${i}"
-done
-```
-En cada vuelta, la variable `i` toma el nombre de una muestra. Escribimos `${i}_1.fastq.gz` con llaves para que bash sepa dónde termina el nombre de la variable.
-
-# 4. Evaluación de la calidad de los reads con FastQC
+# 4. Evaluación de la calidad de los reads con FastQC (OPCIONAL)
 FastQC evalúa la calidad de las secuencias. Al final, MultiQC junta los reportes de todas las muestras en uno solo.
 
 ```bash
 conda activate fastqc
 mkdir -p 02.fastqc
 for i in $(ls 01.Data | grep "_1.fastq.gz" | sed 's/_1.fastq.gz//'); do
-  fastqc 01.Data/${i}_1.fastq.gz 01.Data/${i}_2.fastq.gz -o 02.fastqc
+  fastqc 01.Data/${i}_1.fastq.gz 01.Data/${i}_2.fastq.gz --output 02.fastqc
 done
 multiqc 02.fastqc -o 02.fastqc
 conda deactivate
 ```
-Abran el archivo `02.fastqc/multiqc_report.html`. En WSL lo encuentran en el explorador de Windows en una ruta como `\\wsl.localhost\Ubuntu\home\SU_USUARIO\clase\02.fastqc\`.
+Abran el archivo `02.fastqc/multiqc_report.html`. 
 
 # 5. Control de calidad con fastp
 - `--detect_adapter_for_pe`: detecta y elimina restos de los adaptadores de secuenciación.
@@ -215,7 +233,7 @@ for i in $(ls 05.genomas | sed 's/.fasta//'); do
 done
 conda deactivate
 ```
-Para ver todos los resultados en una sola tabla:
+Si fueran múltiples genomes y quieren ver todos los resultados en una sola tabla se usaría el siguiente script:
 ```bash
 cat 09.amrfinder/*.tsv | head -1 > 09.amrfinder/todas.tsv
 for i in $(ls 05.genomas | sed 's/.fasta//'); do
@@ -224,4 +242,3 @@ done
 cat 09.amrfinder/todas.tsv
 ```
 
-## ¡Hasta aquí la clase! Muchas gracias
