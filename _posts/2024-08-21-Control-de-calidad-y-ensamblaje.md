@@ -45,7 +45,7 @@ conda activate
 Luego ejecuten el siguiente comando
 
 ```bash
-run -n1 -c5 -p shared --account=c6temp02 --reservation=c6temp02 --qos=sm --time=10:00:00 --pty /bin/bash -l
+run -n1 -c5 -p shared --account=c6temp02 --reservation=c6temp02-2 --qos=sm --time=10:00:00 --pty /bin/bash -l
 ```
 
 # 1. Crear los ambientes
