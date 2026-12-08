@@ -190,6 +190,7 @@ De aquí en adelante trabajamos con los genomas, así que el loop toma los nombr
 
 ```bash
 conda activate quast
+pip install setuptools
 for i in $(ls 05.genomas | sed 's/.fasta//'); do
   quast.py 05.genomas/${i}.fasta -o 06.quast/${i}
 done
@@ -197,19 +198,19 @@ conda deactivate
 ```
 Revisen el archivo `06.quast/MUESTRA/report.txt` de cada muestra (por ejemplo, con `cat 06.quast/SRR30782601/report.txt`) o abran el `report.html`. Comparen el número de contigs, el N50 y el tamaño total entre los 5 genomas.
 
-Si han llegado hasta acá, ¡estoy muy orgulloso!
+Si han llegado hasta acá, estoy muy orgullos :)
 
 # 8. Completitud y contaminación con CheckM2
 A CheckM2 le damos la carpeta completa con los 5 genomas, así que no necesita loop: los analiza todos juntos y entrega una sola tabla.
 
 ```bash
 conda activate checkm2
-checkm2 predict --input 05.genomas --output-directory 07.checkm2 -x fasta --threads 8 \
-                --database_path ~/databases/CheckM2_database/uniref100.KO.1.dmnd
+checkm2 predict --input 05.genomas --output-directory 07.checkm2 -x fasta --threads 5 \
+                --database_path /home/bradd.mendoza/databases/CheckM2_database/uniref100.KO.1.dmnd
 conda deactivate
 cat 07.checkm2/quality_report.tsv
 ```
-Un buen genoma tiene completitud > 95 % y contaminación < 5 %.
+Un buen genoma tiene completitud > 95 % y contaminación < 5-10 %.
 
 # 9. Anotación con Bakta
 
