@@ -28,7 +28,6 @@ pangenomica/
 ## Crear el ambiente
 
 ```bash
-conda deactivate
 conda create -y --name anvio-9 python=3.10
 conda activate anvio-9
 ```
@@ -56,21 +55,13 @@ curl -L https://github.com/merenlab/anvio/releases/download/v9/anvio-9.tar.gz \
         --output anvio-9.tar.gz
 pip install anvio-9.tar.gz
 ```
-Si aparece el error `error: command 'gcc' failed: No such file or directory`, instalen gcc y vuelvan a intentarlo:
 
-```bash
-sudo apt update
-sudo apt full-upgrade
-sudo apt install gcc
-pip install anvio-9.tar.gz
-```
-
-## Probar la instalación
+## Probar la instalación (OPCIONAL)
 
 ```bash
 anvi-self-test --suite mini --no-interactive
 ```
-Si termina sin errores, ¡anvi'o está listo!
+Si termina sin errores, ta listo.
 
 # 2. Bases de datos para anotar los genes (no lo deben correr para la clase)
 Vamos a anotar los genes con COGs (NCBI) y con KOfams (KEGG). Estas descargas solo se hacen una vez, pero **KEGG pesa varios GB y tarda bastante**
@@ -142,6 +133,11 @@ ncbi-genome-download bacteria \
 conda deactivate
 ls vibrio_ncbi
 ```
+Si no funciona, use el siguiente comando
+
+```bash
+p -r /home/bradd.mendoza/tutorial/pangenomica/vibrio_ncbi/ vibrio_ncbi
+```
 
 Cada genoma queda en `vibrio_ncbi/` como `ACCESION_..._genomic.fna.gz`. Los descomprimimos en la carpeta `GENOMAS` con su nombre corto. Para eso usamos un loop `while read`, que lee el archivo `genomas.txt` línea por línea y guarda cada columna en una variable (`acc`, `nombre` y `especie`):
 
@@ -169,7 +165,8 @@ Para cada genoma vamos a:
 4. Anotar las funciones con COGs (`anvi-run-ncbi-cogs`) y con KOfams de KEGG (`anvi-run-kegg-kofams`).
 5. Buscar los ARN de transferencia (`anvi-scan-trnas`).
 
-Este es el paso más largo de la práctica. Debemos enviar un slurm para esto!
+Este es el paso más largo de la práctica. Deberiamos enviar un slurm para esto! Sin embargo, los vamos a copiar ya hechos
+
 ```bash
 conda activate anvio-9
 mkdir -p CONTIGS-DBs
@@ -181,6 +178,12 @@ for i in $(ls GENOMAS | sed 's/.fa//'); do
   anvi-run-kegg-kofams -c CONTIGS-DBs/${i}.db -T 4 --kegg-data-dir /home/bradd.mendoza/databases/KEGG
   anvi-scan-trnas -c CONTIGS-DBs/${i}.db -T 4
 done
+```
+
+Mejor los copiamos así:
+
+```bash
+cp /home/bradd.mendoza/tutorial/pangenomica/CONTIGS-DBs/ CONTIGS-DBs -r
 ```
 
 Revisen la información de uno de los genomas:
