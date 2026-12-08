@@ -45,7 +45,7 @@ conda activate
 Luego ejecuten el siguiente comando
 
 ```bash
-run -n1 -c5 -p shared --account=c6temp02 --reservation=c6temp02-2 --qos=sm --time=10:00:00 --pty /bin/bash -l
+srun -n1 -c5 -p shared --account=c6temp02 --reservation=c6temp02-2 --qos=sm --time=10:00:00 --pty /bin/bash -l
 ```
 
 # 1. Crear los ambientes
@@ -133,7 +133,7 @@ FastQC evalúa la calidad de las secuencias. Al final, MultiQC junta los reporte
 conda activate fastqc
 mkdir -p 02.fastqc
 for i in $(ls 01.Data | grep "_1.fastq.gz" | sed 's/_1.fastq.gz//'); do
-  fastqc 01.Data/${i}_1.fastq.gz 01.Data/${i}_2.fastq.gz --output 02.fastqc
+  fastqc 01.Data/${i}_1.fastq.gz 01.Data/${i}_2.fastq.gz --o 02.fastqc
 done
 multiqc 02.fastqc -o 02.fastqc
 conda deactivate
