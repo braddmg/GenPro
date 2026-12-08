@@ -161,16 +161,16 @@ Revisen los reads nuevos con `ls 03.fastp` y abran los reportes `.html`.
 # 6. Ensamblaje de novo con SPAdes
 - `--isolate`: modo recomendado para genomas de aislamientos bacterianos.
 - `--only-assembler`: no corrige errores en los reads (ya los limpiamos con fastp) y ahorra tiempo.
-- `-k 33,55`: solo ensambla con esos dos valores de k. Si su computadora es muy lenta, usen únicamente `-k 55`.
-- `-t 8`: número de hilos. Ajústenlo a su computadora (el comando `nproc` les dice cuántos tiene).
-- `-m 14`: memoria RAM máxima en GB. Dejen unos 2 GB libres: si su computadora tiene 16 GB, pongan 14.
+- `-k 33,55`: solo ensambla con esos dos valores de kmer. 
+- `-t 5`: número de hilos. 
+- `-m 50`: memoria RAM máxima en GB. D
 
 ```bash
 conda activate spades
 for i in $(ls 01.Data | grep "_1.fastq.gz" | sed 's/_1.fastq.gz//'); do
   spades.py --isolate --only-assembler \
             -1 03.fastp/${i}_1.fq.gz -2 03.fastp/${i}_2.fq.gz \
-            -k 33,55 -t 8 -m 14 -o 04.spades/${i}
+            -k 33,55 -t 5 -m 50 -o 04.spades/${i}
 done
 conda deactivate
 ```
@@ -217,8 +217,8 @@ Un buen genoma tiene completitud > 95 % y contaminación < 5-10 %.
 ```bash
 conda activate bakta
 for i in $(ls 05.genomas | sed 's/.fasta//'); do
-  bakta --db ~/databases/bakta_db/db-light --output 08.bakta/${i} --prefix ${i} \
-        --threads 8 05.genomas/${i}.fasta
+  bakta --db /home/bradd.mendoza/databases/bakta_db/db-light --output 08.bakta/${i} --prefix ${i} \
+        --threads 5 05.genomas/${i}.fasta
 done
 conda deactivate
 ```
@@ -230,7 +230,8 @@ Cada carpeta `08.bakta/MUESTRA` tiene la anotación en varios formatos (`.gff3`,
 conda activate amrfinder
 mkdir -p 09.amrfinder
 for i in $(ls 05.genomas | sed 's/.fasta//'); do
-  amrfinder -n 05.genomas/${i}.fasta --plus --threads 8 --name ${i} -o 09.amrfinder/${i}.tsv
+  amrfinder -n 05.genomas/${i}.fasta --plus --threads 8 --name ${i} -o 09.amrfinder/${i}.tsv \
+  -d /home/bradd.mendoza/databases/amrfinderplus-db/latest
 done
 conda deactivate
 ```
