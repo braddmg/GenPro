@@ -20,7 +20,7 @@ Para saber dónde está la raíz del árbol necesitamos un **grupo externo** (*o
 
 
 ```bash
-cp /home/bradd.mendoza/tutorial/pangenomica/GRUPO-EXTERNO GRUPO-EXTERNO
+cp -r /home/bradd.mendoza/tutorial/pangenomica/GRUPO-EXTERNO GRUPO-EXTERNO
 ```
 
 Y le hacemos su base de datos de contigs. Para el árbol solo necesitamos los genes marcadores (`anvi-run-hmms`), no las anotaciones de funciones:
