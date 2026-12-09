@@ -225,6 +225,13 @@ anvi-import-misc-data especies.txt \
                       --target-data-table layers
 ```
 
+## Configurar firefox
+
+Antes de ejecutar el siguiente comando descarguen firefox. Y salgan del servidor (cierren la terminal)
+
+
+
+
 # 6. Visualización del pangenoma
 
 ```bash
