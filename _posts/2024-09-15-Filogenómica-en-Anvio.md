@@ -211,7 +211,7 @@ El árbol queda en `arbol_core_all.treefile`.
 
 
 # Extraer core genes by command line
-
+```bash
 anvi-get-sequences-for-gene-clusters -g genomes-storage-db \ # Reemplazar por su archivo genome storage
                                      -p pan-db \ # reemplazar por su archivo PAN
                                      -o scg.fa \
@@ -219,3 +219,4 @@ anvi-get-sequences-for-gene-clusters -g genomes-storage-db \ # Reemplazar por su
                                      --min-num-genomes-gene-cluster-occurs 12 \
                                      --concatenate-gene-clusters
                                      --get-aa-sequences
+```
