@@ -208,3 +208,14 @@ iqtree3 -s core_all.trim.fa -m MFP -B 1000 -T AUTO --prefix arbol_core_all
 ```
 
 El árbol queda en `arbol_core_all.treefile`.
+
+
+# Extraer core genes by command line
+
+anvi-get-sequences-for-gene-clusters -g genomes-storage-db \ # Reemplazar por su archivo genome storage
+                                     -p pan-db \ # reemplazar por su archivo PAN
+                                     -o scg.fa \
+                                     --max-num-genes-from-each-genome 1 \
+                                     --min-num-genomes-gene-cluster-occurs 12 \
+                                     --concatenate-gene-clusters
+                                     --get-aa-sequences
