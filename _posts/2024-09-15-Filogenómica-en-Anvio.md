@@ -11,26 +11,16 @@ En esta práctica vamos a construir un **árbol filogenómico** con los mismos 1
 Todos los comandos se ejecutan desde `~/pangenomica`:
 
 ```bash
-cd ~/pangenomica
+cd ~/tutorial/pangenomica
 conda activate anvio-9
 ```
 
 # 1. Agregar un grupo externo
 Para saber dónde está la raíz del árbol necesitamos un **grupo externo** (*outgroup*): un genoma relacionado, pero más lejano que todos los demás. Usaremos *Aliivibrio fischeri* ES114, que es de la misma familia que *Vibrio* (Vibrionaceae) pero de otro género.
 
-Lo descargamos con `ncbi-genome-download`, igual que los otros genomas:
 
 ```bash
-conda activate biopython
-ncbi-genome-download bacteria \
-  --assembly-accessions GCF_000011805.1 \
-  --formats fasta \
-  --section refseq \
-  --flat-output \
-  --output-folder grupo_externo_ncbi/
-conda deactivate
-mkdir -p GRUPO-EXTERNO
-zcat grupo_externo_ncbi/GCF_000011805.1_*_genomic.fna.gz > GRUPO-EXTERNO/Af_ES114.fa
+cp /home/bradd.mendoza/tutorial/pangenomica/GRUPO-EXTERNO GRUPO-EXTERNO
 ```
 
 Y le hacemos su base de datos de contigs. Para el árbol solo necesitamos los genes marcadores (`anvi-run-hmms`), no las anotaciones de funciones:
