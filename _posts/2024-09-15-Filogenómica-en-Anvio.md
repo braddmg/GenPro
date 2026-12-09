@@ -79,7 +79,7 @@ anvi-get-sequences-for-hmm-hits --external-genomes external-genomes-filo.txt \
                                 --get-aa-sequences \
                                 --concatenate \
                                 -o scg.fa
-grep ">" scg.fa
+grep ">" -c scg.fa
 ```
 
 Limpiamos el alineamiento con trimAl y hacemos el árbol con IQ-TREE:
